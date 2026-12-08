@@ -8,6 +8,8 @@ import {
     FaWhatsapp
 } from 'react-icons/fa';
 
+import logo from '../assets/logo.png';
+
 import '../styles/Navbar.css';
 
 function Navbar() {
@@ -51,16 +53,22 @@ function Navbar() {
 
             <div className="nav-container">
 
+                {/* LOGO */}
+
                 <a
                     href="#home"
                     className="nav-logo"
                     onClick={() => setMenuOpen(false)}
                 >
-                    MR<span>.</span>
+                    <img
+                        src={logo}
+                        alt="DMR Logo"
+                        className="nav-logo-image"
+                    />
                 </a>
 
 
-                {/* Navigation Links */}
+                {/* NAVIGATION LINKS */}
 
                 <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
 
@@ -107,7 +115,7 @@ function Navbar() {
                 </div>
 
 
-                {/* Social Links */}
+                {/* SOCIAL LINKS */}
 
                 <div className="nav-socials">
 
@@ -141,7 +149,7 @@ function Navbar() {
                 </div>
 
 
-                {/* Mobile Menu Button */}
+                {/* MOBILE MENU */}
 
                 <button
                     className="menu-toggle"

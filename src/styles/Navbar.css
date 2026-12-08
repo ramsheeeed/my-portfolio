@@ -316,3 +316,34 @@
     }
 
 }
+
+/* NAVBAR LOGO IMAGE */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo-image {
+    width: 75px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover .nav-logo-image {
+    transform: scale(1.08);
+}
+
+/* MOBILE LOGO */
+
+@media (max-width: 768px) {
+
+    .nav-logo-image {
+        width: 55px;
+        height: 42px;
+    }
+
+}
