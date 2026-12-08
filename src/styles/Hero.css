@@ -601,3 +601,25 @@
         width: auto;
     }
 }
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cv-button {
+    background: #ffffff;
+    color: #1688ff;
+    border: 2px solid #1688ff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cv-button:hover {
+    background: #1688ff;
+    color: #ffffff;
+    transform: translateY(-3px);
+}   

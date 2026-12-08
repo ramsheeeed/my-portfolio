@@ -19,6 +19,7 @@ function Hero() {
                     </div>
 
                     <div className="hero-badges">
+
                         <span className="badge badge-blue">
                             Full Stack
                         </span>
@@ -26,6 +27,7 @@ function Hero() {
                         <span className="badge badge-green">
                             AI Developer
                         </span>
+
                     </div>
 
                     <h1 className="hero-title">
@@ -44,10 +46,26 @@ function Hero() {
                         solutions using Python, Django, React and AI.
                     </p>
 
-                    <a href="#contact" className="hero-button">
-                        Get Started
-                        <ArrowRight size={20} />
-                    </a>
+                    {/* HERO BUTTONS */}
+
+                    <div className="hero-buttons">
+
+                        <a href="#contact" className="hero-button">
+                            Get Started
+                            <ArrowRight size={20} />
+                        </a>
+
+                        <a
+                            href="/files/Mohammed_Ramsheed_CV.pdf"
+                            download="Mohammed_Ramsheed_CV.pdf"
+                            className="hero-button cv-button"
+                        >
+                            Download CV
+                        </a>
+
+                    </div>
+
+                    {/* STATS */}
 
                     <div className="hero-stats">
 
