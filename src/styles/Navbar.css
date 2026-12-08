@@ -1,0 +1,318 @@
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+    width: 100%;
+    padding: 20px 8%;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    border-bottom: 1px solid #edf0f5;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.025);
+}
+
+.nav-container {
+    max-width: 1250px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.nav-logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #171717;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-logo span {
+    color: #1677ff;
+}
+
+.nav-logo:hover {
+    color: #1677ff;
+}
+
+
+/* ==============================
+   NAVIGATION LINKS
+============================== */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    position: relative;
+
+    text-decoration: none;
+    color: #444444;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #1677ff;
+}
+
+
+/* Active Link */
+
+.nav-links a.active-link {
+    color: #1677ff;
+    position: relative;
+}
+
+.nav-links a.active-link::after {
+    content: '';
+
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+
+    width: 100%;
+    height: 2px;
+
+    background: #1677ff;
+    border-radius: 5px;
+
+    animation: activeLink 0.3s ease;
+}
+
+@keyframes activeLink {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+
+/* ==============================
+   SOCIAL ICONS
+============================== */
+
+.nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-socials a {
+    color: #222222;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+.nav-socials a:hover {
+    color: #1677ff;
+    transform: translateY(-4px);
+}
+
+.nav-socials svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* ==============================
+   MOBILE MENU BUTTON
+============================== */
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+    color: #222222;
+
+    padding: 5px;
+
+    transition: color 0.3s ease;
+}
+
+.menu-toggle:hover {
+    color: #1677ff;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .nav-socials {
+        gap: 13px;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 18px 6%;
+    }
+
+    .nav-logo {
+        font-size: 28px;
+    }
+
+
+    /* Mobile Navigation */
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        background: #ffffff;
+
+        flex-direction: column;
+        align-items: center;
+
+        padding: 28px 20px;
+        gap: 28px;
+
+        border-top: 1px solid #edf0f5;
+
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+
+        animation: mobileMenu 0.3s ease;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+
+    /* Hide Social Icons */
+
+    .nav-socials {
+        display: none;
+    }
+
+
+    /* Show Menu Button */
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+}
+
+
+/* ==============================
+   MOBILE MENU ANIMATION
+============================== */
+
+@keyframes mobileMenu {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .nav-logo {
+        font-size: 26px;
+    }
+
+    .nav-links {
+        gap: 25px;
+        padding: 25px 15px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nav-links a,
+    .nav-logo,
+    .nav-socials a,
+    .menu-toggle {
+        transition: none;
+    }
+
+    .nav-links.active {
+        animation: none;
+    }
+
+    .nav-links a.active-link::after {
+        animation: none;
+    }
+
+}

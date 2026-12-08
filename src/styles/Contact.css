@@ -1,0 +1,369 @@
+/* ==============================
+   CONTACT SECTION
+============================== */
+
+.contact {
+    padding: 110px 8%;
+    background: #f8faff;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-container {
+    max-width: 1250px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==============================
+   BACKGROUND GLOW
+============================== */
+
+.contact::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    bottom: -150px;
+    left: -120px;
+    background: rgba(22, 119, 255, 0.08);
+    filter: blur(90px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+/* ==============================
+   CONTACT HEADING
+============================== */
+
+.contact-heading {
+    margin-bottom: 55px;
+    animation: contactFadeUp 0.8s ease both;
+}
+
+.contact-heading > span {
+    color: #1677ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.contact-heading h2 {
+    margin-top: 15px;
+    font-size: 52px;
+    line-height: 1.3;
+    color: #171717;
+    font-weight: 800;
+}
+
+.contact-heading h2 span {
+    color: #1677ff;
+}
+
+.contact-heading p {
+    margin-top: 18px;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+
+/* ==============================
+   CONTACT CONTENT
+============================== */
+
+.contact-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* ==============================
+   CONTACT ITEMS
+============================== */
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    animation: contactFadeUp 0.8s ease both;
+}
+
+.contact-item:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.contact-item:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.contact-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background: #eaf2ff;
+    color: #1677ff;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.3s ease;
+}
+
+.contact-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.contact-item:hover .contact-icon {
+    background: #1677ff;
+    color: #ffffff;
+    transform: translateY(-5px) rotate(-5deg);
+    box-shadow: 0 10px 20px rgba(22, 119, 255, 0.18);
+}
+
+.contact-item h4 {
+    color: #222;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.contact-item p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   CONTACT ARROW
+============================== */
+
+.contact-arrow {
+    width: 18px;
+    height: 18px;
+    color: #1677ff;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover .contact-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* ==============================
+   SOCIAL LINKS
+============================== */
+
+.contact-social {
+    animation: contactFadeUp 0.8s ease 0.4s both;
+}
+
+.contact-social h3 {
+    color: #222;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.social-links a {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #e5ebf5;
+    border-radius: 12px;
+
+    color: #1677ff;
+    font-size: 21px;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #1677ff;
+    color: #ffffff;
+    border-color: #1677ff;
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 10px 22px rgba(22, 119, 255, 0.2);
+}
+
+
+/* ==============================
+   CONTACT BUTTON
+============================== */
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 17px 30px;
+
+    background: #1677ff;
+    color: white;
+    border-radius: 9px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 8px 20px rgba(22, 119, 255, 0.15);
+
+    animation: contactFadeUp 0.8s ease 0.5s both;
+}
+
+.contact-button svg {
+    width: 19px;
+    height: 19px;
+    transition: transform 0.3s ease;
+}
+
+.contact-button:hover {
+    background: #0056d6;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(22, 119, 255, 0.22);
+}
+
+.contact-button:hover svg {
+    transform: translate(3px, -3px);
+}
+
+
+/* ==============================
+   ANIMATION
+============================== */
+
+@keyframes contactFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1000px) {
+
+    .contact-content {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 35px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .contact {
+        padding: 80px 6%;
+    }
+
+    .contact-heading h2 {
+        font-size: 38px;
+    }
+
+    .contact-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 35px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .contact-heading h2 {
+        font-size: 32px;
+    }
+
+    .contact-heading p {
+        font-size: 14px;
+    }
+
+    .contact-button {
+        padding: 15px 24px;
+    }
+
+    .contact-item {
+        gap: 12px;
+    }
+
+    .contact-item p {
+        font-size: 12px;
+        word-break: break-word;
+    }
+
+    .social-links {
+        gap: 12px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-heading,
+    .contact-item,
+    .contact-button,
+    .contact-social {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .contact-icon,
+    .contact-button,
+    .contact-button svg,
+    .contact-arrow,
+    .social-links a {
+        transition: none;
+    }
+
+}

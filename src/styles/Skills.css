@@ -1,0 +1,149 @@
+
+/* ==============================
+   SKILLS SECTION
+============================== */
+
+.skills {
+    width: 100%;
+    padding: 35px 0;
+    background: #f8faff;
+    overflow: hidden;
+    position: relative;
+}
+
+.skills-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+
+/* ==============================
+   SKILLS MARQUEE
+============================== */
+
+.skills-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 35px;
+
+    animation: skillsMarquee 30s linear infinite;
+}
+
+.skills-track:hover {
+    animation-play-state: paused;
+}
+
+
+/* ==============================
+   SKILL ITEM
+============================== */
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-width: 155px;
+    padding: 18px 25px;
+
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+
+/* Hover Effect */
+
+.skill-item:hover {
+    transform: translateY(-7px);
+    border-color: #36ad8b;
+
+    box-shadow: 0 12px 25px rgba(54, 173, 139, 0.12);
+}
+
+
+/* Skill Icon */
+
+.skill-icon {
+    font-size: 25px;
+    display: inline-flex;
+    align-items: center;
+}
+
+
+/* Skill Name */
+
+.skill-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333333;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   MARQUEE ANIMATION
+============================== */
+
+@keyframes skillsMarquee {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+
+    .skills {
+        padding: 25px 0;
+    }
+
+    .skills-track {
+        gap: 18px;
+    }
+
+    .skill-item {
+        min-width: 130px;
+        padding: 14px 18px;
+    }
+
+    .skill-icon {
+        font-size: 21px;
+    }
+
+    .skill-name {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skills-track {
+        animation: none;
+    }
+
+}

@@ -1,0 +1,264 @@
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+
+.about {
+    width: 100%;
+    padding: 110px 8%;
+    background: #f8faff;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-container {
+    max-width: 1250px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Background Glow */
+
+.about::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    top: 10%;
+    right: -150px;
+    background: rgba(22, 119, 255, 0.07);
+    filter: blur(90px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+/* ==============================
+   HEADING
+============================== */
+
+.about-heading {
+    margin-bottom: 55px;
+    animation: aboutFadeUp 0.8s ease both;
+}
+
+.about-heading span {
+    color: #1677ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.about-heading h2 {
+    margin-top: 12px;
+    font-size: 48px;
+    color: #171717;
+    font-weight: 800;
+}
+
+.about-heading h2 span {
+    color: #1677ff;
+    font-size: inherit;
+}
+
+
+/* ==============================
+   CONTENT
+============================== */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+
+/* ==============================
+   ABOUT TEXT
+============================== */
+
+.about-text {
+    animation: aboutFadeUp 0.9s ease 0.2s both;
+}
+
+.about-text h3 {
+    font-size: 32px;
+    line-height: 1.4;
+    color: #171717;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #666;
+    margin-bottom: 18px;
+}
+
+
+/* Button */
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 15px;
+    padding: 14px 25px;
+
+    background: #1677ff;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(22, 119, 255, 0.15);
+}
+
+.about-button:hover {
+    background: #0056d6;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(22, 119, 255, 0.22);
+}
+
+
+/* ==============================
+   ABOUT CARDS
+============================== */
+
+.about-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.about-card {
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #edf0f5;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+
+    transition: all 0.35s ease;
+    animation: aboutFadeUp 0.8s ease both;
+}
+
+.about-card:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.about-card:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.about-card:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+.about-card:hover {
+    transform: translateX(10px) translateY(-3px);
+    border-color: #c9ddff;
+
+    box-shadow: 0 15px 35px rgba(22, 119, 255, 0.12);
+}
+
+.about-card h3 {
+    color: #1677ff;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.about-card h4 {
+    font-size: 18px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.about-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes aboutFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .about {
+        padding: 80px 6%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-heading h2 {
+        font-size: 38px;
+    }
+
+    .about-text h3 {
+        font-size: 26px;
+    }
+
+    .about-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .about-heading h2 {
+        font-size: 34px;
+    }
+
+    .about-text h3 {
+        font-size: 23px;
+    }
+
+    .about-card {
+        padding: 22px;
+    }
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-heading,
+    .about-text,
+    .about-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .about-card,
+    .about-button {
+        transition: none;
+    }
+}
