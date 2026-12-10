@@ -61,6 +61,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
+    align-items: stretch;
 }
 
 
@@ -69,9 +70,6 @@
 ============================== */
 
 .project-card {
-    padding: 30px;
-    min-height: 380px;
-
     background: #f8faff;
     border: 1px solid #edf0f5;
     border-radius: 18px;
@@ -88,11 +86,7 @@
         border-color 0.4s ease;
 
     animation: projectFadeUp 0.8s ease both;
-    animation-fill-mode: backwards;
 }
-
-
-/* Staggered Animation */
 
 .project-card:nth-child(1) {
     animation-delay: 0.2s;
@@ -118,6 +112,7 @@
     height: 3px;
     background: #1677ff;
     transition: width 0.4s ease;
+    z-index: 2;
 }
 
 .project-card:hover::before {
@@ -125,10 +120,10 @@
 }
 
 
-/* Hover */
+/* Card Hover */
 
 .project-card:hover {
-    transform: translate3d(0, -12px, 0) !important;
+    transform: translateY(-10px);
     border-color: #1677ff;
     box-shadow: 0 20px 45px rgba(22, 119, 255, 0.15);
     z-index: 5;
@@ -136,14 +131,123 @@
 
 
 /* ==============================
-   CARD TOP
+   PROJECT IMAGE
 ============================== */
+
+.project-image {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    position: relative;
+    background: #eaf2ff;
+    flex-shrink: 0;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: cover;
+    object-position: top center;
+
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.07);
+}
+
+
+/* ==============================
+   IMAGE NUMBER
+============================== */
+
+.project-image .project-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background: rgba(255, 255, 255, 0.95);
+    color: #1677ff;
+
+    padding: 7px 12px;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   TRUSTCHECK API PLACEHOLDER
+============================== */
+
+.project-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #eaf2ff,
+        #dceaff
+    );
+}
+
+.api-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    color: #1677ff;
+
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .api-placeholder {
+    transform: scale(1.08);
+}
+
+.api-placeholder h3 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #1677ff;
+    margin: 0;
+}
+
+.api-placeholder span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #6b91ca;
+}
+
+
+/* ==============================
+   PROJECT CONTENT
+============================== */
+
+.project-content {
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    flex-grow: 1;
+    min-height: 0;
+}
+
+
+/* Card Top */
 
 .project-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 35px;
+    margin-bottom: 20px;
 }
 
 .project-top span:first-child {
@@ -187,11 +291,16 @@
     color: #1677ff;
 }
 
+.api-placeholder h3 {
+    color: #1677ff;
+}
+
 .project-description {
     color: #777;
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 25px;
+
     flex-grow: 1;
 }
 
@@ -237,8 +346,9 @@
     gap: 9px;
 
     width: fit-content;
+    align-self: flex-start;
 
-    margin-top: 25px;
+    margin-top: auto;
     padding: 11px 18px;
 
     border: 1px solid #1677ff;
@@ -259,9 +369,6 @@
     color: #ffffff;
     transform: translateY(-3px);
 }
-
-
-/* GitHub Icon */
 
 .project-link svg {
     transition: transform 0.3s ease;
@@ -301,7 +408,6 @@
 
 }
 
-
 @media (max-width: 900px) {
 
     .projects {
@@ -309,7 +415,6 @@
     }
 
 }
-
 
 @media (max-width: 600px) {
 
@@ -325,17 +430,16 @@
         font-size: 36px;
     }
 
-    .project-card {
-        padding: 25px;
-        min-height: auto;
+    .project-content {
+        padding: 22px;
     }
 
-    .project-top {
-        margin-bottom: 25px;
+    .project-image {
+        height: 210px;
     }
 
     .project-link {
-        margin-top: 22px;
+        margin-top: 25px;
     }
 
 }
@@ -356,6 +460,8 @@
 
     .project-card,
     .project-card::before,
+    .project-image img,
+    .api-placeholder,
     .project-arrow,
     .project-tech span,
     .project-link,
