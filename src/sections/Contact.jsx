@@ -43,12 +43,16 @@ function Contact() {
 
                 <div className="contact-content">
 
+                    {/* Contact Information */}
+
                     <div className="contact-info">
 
                         {/* Email */}
 
                         <a
-                            href="mailto:ramsheedcpd8350@gmail.com"
+                            href="https://mail.google.com/mail/?view=cm&fs=1&to=ramsheedcpd8350@gmail.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="contact-item"
                         >
 
@@ -92,6 +96,8 @@ function Contact() {
 
                         <div className="social-links">
 
+                            {/* GitHub */}
+
                             <a
                                 href="https://github.com/ramsheeeed"
                                 target="_blank"
@@ -101,6 +107,9 @@ function Contact() {
                                 <FaGithub />
                             </a>
 
+
+                            {/* LinkedIn */}
+
                             <a
                                 href="https://www.linkedin.com/in/ramshi"
                                 target="_blank"
@@ -109,6 +118,9 @@ function Contact() {
                             >
                                 <FaLinkedin />
                             </a>
+
+
+                            {/* WhatsApp */}
 
                             <a
                                 href="https://wa.me/919747442256"
@@ -124,13 +136,16 @@ function Contact() {
                     </div>
 
 
-                    {/* Contact Button */}
+                    {/* Say Hello Button */}
 
                     <a
-                        href="mailto:ramsheedcpd8350@gmail.com"
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=ramsheedcpd8350@gmail.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="contact-button"
                     >
-                        Say Hello <ArrowUpRight />
+                        Say Hello
+                        <ArrowUpRight />
                     </a>
 
                 </div>
